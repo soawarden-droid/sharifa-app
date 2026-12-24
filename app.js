@@ -204,8 +204,8 @@ async function notify(title,body){
   if(!("Notification"in window)||Notification.permission!=="granted")return false;
   try{
     const reg=await navigator.serviceWorker?.getRegistration();
-    if(reg&&reg.showNotification){await reg.showNotification(title,{body,icon:"icons/icon-192.png",badge:"icons/icon-192.png",dir:"rtl",lang:"fa"});return true}
-    new Notification(title,{body,icon:"icons/icon-192.png",dir:"rtl",lang:"fa"});return true;
+    if(reg&&reg.showNotification){await reg.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png",dir:"rtl",lang:"fa"});return true}
+    new Notification(title,{body,icon:"icon-192.png",dir:"rtl",lang:"fa"});return true;
   }catch(e){return false}
 }
 $("#notifBtn").onclick=async()=>{
