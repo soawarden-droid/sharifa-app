@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شریفه — برنامهٔ غذای روزانه</title>
+<meta name="description" content="برنامهٔ سادهٔ غذای روزانه و یادآوری، به زبان دری. بدون انترنت هم کار می‌کند.">
+<meta name="theme-color" content="#064e3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="شریفه">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" width="54" height="54">
+    <div><h1>شریفه</h1><p>برنامهٔ غذای روزانه</p></div>
+  </div>
+  <div id="netState" class="net"></div>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section id="page-today" class="page active">
+    <div class="hero card">
+      <p id="todayLine" class="today-line"></p>
+      <p class="hero-label" id="heroLabel">وعدهٔ بعدی</p>
+      <h2 id="heroMeal"></h2>
+      <p id="heroFood" class="hero-food"></p>
+      <button id="heroDone" class="big-btn gold">خوردم ✓</button>
+      <p id="progressLine" class="progress"></p>
+    </div>
+
+    <div id="installBox" class="card install" hidden></div>
+
+    <h3 class="sec-title">غذای امروز</h3>
+    <div id="mealCards"></div>
+
+    <div class="card">
+      <h3>آب امروز 💧</h3>
+      <p class="hint">هدف: ۶ تا ۸ گیلاس، مگر داکتر آب را کم گفته باشد.</p>
+      <div id="waterRow" class="water-row"></div>
+      <p id="waterLine" class="progress"></p>
+    </div>
+
+    <div class="card">
+      <h3>دوای صبح</h3>
+      <p class="hint">Thyrozol — مقدار را خودسرانه کم‌وزیاد یا بند نکنید.</p>
+      <button id="medBtn" class="big-btn outline">دوایم را خوردم ✓</button>
+    </div>
+
+    <div class="card">
+      <h3>نگاه روزانه</h3>
+      <p class="hint">فقط با یک لمس. هر روز ذخیره می‌شود.</p>
+      <div id="watchBox"></div>
+      <div class="field-row">
+        <label>فشار خون
+          <span class="bp-inputs">
+            <input id="bpSys" inputmode="numeric" placeholder="بالا" aria-label="فشار بالا">
+            <span>/</span>
+            <input id="bpDia" inputmode="numeric" placeholder="پایین" aria-label="فشار پایین">
+          </span>
+        </label>
+        <label>قند خون (اختیاری)
+          <input id="sugar" inputmode="numeric" placeholder="مثلاً ۱۱۰">
+        </label>
+        <label>وزن هفته‌ای (کیلو)
+          <input id="weight" inputmode="decimal" placeholder="مثلاً ۶۵">
+        </label>
+      </div>
+      <div id="watchAlert"></div>
+    </div>
+
+    <div class="card danger">
+      <h3>⚠ علامت خطر — همان روز داکتر</h3>
+      <ul>
+        <li><b>تب یا گلودرد شدید هنگام خوردن Thyrozol</b> — عاجل؛ همان روز داکتر و آزمایش شمارش خون.</li>
+        <li>درد سینه، بیهوشی، ضربان بسیار تیز قلب، نفس‌تنگی شدید.</li>
+        <li>ضعف دست یا پا، مشکل گپ زدن، تغییر دید، سردرد بسیار شدید.</li>
+        <li>فشار خون <b>۱۸۰/۱۲۰ یا بلندتر</b> که تکرار شود — عاجل کمک بگیرید.</li>
+        <li>زرد شدن چشم یا پوست، ادرار تیره، بخار شدید پوست.</li>
+        <li>بزرگ شدن غدهٔ گردن، صدای گرفته، مشکل بلعیدن یا نفس کشیدن.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WEEK -->
+  <section id="page-week" class="page">
+    <h3 class="sec-title">جدول هفته — شنبه تا جمعه</h3>
+    <p class="hint pad">هر روز: ۳ وعده + ۱ میان‌وعده، حدود ۱۸۵۰ تا ۱۹۵۰ کالری. این فقط یک شروع است؛ کالری دقیق به سن، وزن، قد و فعالیت نیاز دارد. روی هر روز لمس کنید.</p>
+    <div class="card plate">
+      <h3>قانون بشقاب 🍽</h3>
+      <div class="plate-bar"><span class="p-veg">نیم بشقاب سبزی و سالاد</span><span class="p-pro">ربع پروتئین</span><span class="p-carb">ربع نان / برنج</span></div>
+      <p class="hint">اول سالاد. روغن هر وعده حدود ۱ قاشق چای‌خوری. نمک کم و اندازه‌شده.</p>
+    </div>
+    <div id="weekBox"></div>
+    <div class="card">
+      <h3>اندازه‌ها</h3>
+      <ul>
+        <li>نان: ۱ نان متوسط، بهتر نان گندم کامل.</li>
+        <li>برنج چاشت: حدود ۱ پیاله برنج پخته.</li>
+        <li>مرغ، ماهی یا گوشت: به اندازهٔ کف دست، حدود ۱۰۰ تا ۱۲۰ گرام پخته، بدون پوست و چربی.</li>
+        <li>ماست: ۱ پیاله، بهتر کم‌چرب.</li>
+        <li>اگر وزن تیز کم می‌شود حدود ۲۰۰ کالری اضافه کنید؛ اگر ۲ تا ۳ هفته تیز زیاد می‌شود حدود ۲۰۰ کالری کم کنید و به داکتر بگویید.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EAT / AVOID -->
+  <section id="page-eat" class="page">
+    <h3 class="sec-title">بخور / نخور — استاندارد همه</h3>
+    <p class="hint pad">یک غذای امن برای بیشتر بیماری‌ها با هم: تیروئید، شکر، جگر چرب، چربی خون، فشار بلند و انسان سالم.</p>
+    <div class="card green">
+      <h3>🟢 بخورید</h3>
+      <ul>
+        <li>سبزی پخته و سالاد هر روز، میوهٔ تازه: مالته، سیب، کیله.</li>
+        <li>دال، لوبیا، نخود، عدس — پروتئین و فیبر.</li>
+        <li>مرغ بدون پوست، ماهی هفته‌ای ۱ تا ۲ بار کاملاً پخته.</li>
+        <li>تخم‌مرغ آب‌پز: <b>حداکثر روزی ۱ دانه</b>.</li>
+        <li>شیر و ماست، بهتر کم‌چرب.</li>
+        <li>چارمغز و بادام بی‌نمک: مشت کوچک.</li>
+        <li>نان گندم کامل، برنج و کچالو به اندازهٔ ربع بشقاب.</li>
+        <li>آب: نوشابهٔ اصلی بدن. چای و قهوه بی‌شکر، به اندازه.</li>
+      </ul>
+    </div>
+    <div class="card yellow">
+      <h3>🟡 کم بخورید</h3>
+      <ul>
+        <li><b>نمک:</b> مجموع روز کمتر از ۵ گرام — حدود ۱ قاشق چای‌خوری برای تمام روز، با نمک داخل نان و پنیر. نمک آیودین‌دار، اندازه‌شده در پخت؛ سر سفره نمک اضافه نه.</li>
+        <li><b>میوهٔ خشک:</b> فقط ۲۰ تا ۳۰ گرام، خرما ۲ تا ۳ دانه، با چارمغز یا ماست. کاسهٔ بزرگ نه.</li>
+        <li>پنیر شور و قروت: تکهٔ کوچک و کم‌وقت. ترشی و غذای بسیار شور کم.</li>
+        <li>گوشت سرخ: کم و بدون چربی. مغز برازیلی: حداکثر ۱ دانه در روز.</li>
+        <li>قهوه و چای تیز: حداکثر یک پیالهٔ کوچک صبح.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>🔴 نخورید / بسیار کم</h3>
+      <ul>
+        <li>نوشابه، آب‌میوه، نوشابهٔ انرژی‌زا، عسل، مربا، کیک و بسکویت به‌صورت روزانه — شکر برای جگر، چربی خون و شکر خون بد است. عسل هم شکر است.</li>
+        <li>روغن حیوانی، مسکه، غذای سرخ‌کرده، گوشت چرب، ساسج و غذای آمادهٔ بسیار شور.</li>
+        <li>قرص آیودین، کلپ و جلبک دریایی به‌صورت مکمل، مکمل‌های «تیروئید» و دوای گیاهی «علاج تیروئید» بدون داکتر.</li>
+        <li>حذف صبحانه و کم خوردن شدید. الکل و سگرت نه.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>حقیقت ساده</h3>
+      <ul>
+        <li><b>تخم‌مرغ بلی</b> — روزی ۱ دانه آب‌پز. فقط در رژیم سخت و کوتاه کم‌آیودین، اگر داکتر برای اسکن یا علاج گفته باشد، زردی تخم کم می‌شود.</li>
+        <li><b>چارمغز بلی</b> — مشت کوچک، ۴ تا ۶ نیم چارمغز. ممنوع نیست.</li>
+        <li><b>سیب و میوه بلی</b> — میوهٔ تازه بهتر از آب‌میوه است.</li>
+        <li><b>کرم، گلپی و بروکلی پخته بلی</b> — به مقدار عادی بند نکنید.</li>
+        <li><b>نور عادی آفتاب روی گردن ضرر ندارد</b> — فقط از آفتاب‌سوختگی دوری کنید.</li>
+        <li><b>قانون آهن:</b> گوشت، دال یا لوبیا + مالته، لیمو یا سالاد. چای و قهوه ۱ تا ۲ ساعت دور از غذای آهن‌دار و قرص آهن.</li>
+        <li><b>قدم زدن:</b> ۱۰ تا ۱۵ دقیقه بعد از هر غذا، آرام‌آرام تا مجموع هفته ۱۵۰ دقیقه، اگر قلب و نفس اجازه بدهد.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>پژوهش چه می‌گوید؟</h3>
+      <p><b>دلیل قوی:</b> هیچ غذا تیروئید، شکر یا جگر چرب را علاج نمی‌کند و جای دوا را نمی‌گیرد. غذای متوازن، پروتئین کافی، نمک کم، شکر کم، چربی سالم و قدم زدن به همهٔ این بیماری‌ها کمک می‌کند.</p>
+      <p><b>دلیل قوی:</b> خطر اصلی غذا برای تیروئید، آیودین بسیار زیاد از کلپ و مکمل است؛ بستن آیودین غذای عادی دلیل ندارد.</p>
+      <p><b>دلیل متوسط:</b> سلینیوم و ویتامین D اگر کم باشد اصلاح شود؛ مکمل آن علاج ثابت‌شده نیست.</p>
+      <p><b>افسانه:</b> تخم‌مرغ، چارمغز، سیب و کرم پخته به مقدار عادی ممنوع نیستند.</p>
+      <p class="hint">حالت‌های خاص غذای خود را می‌خواهد: گردهٔ خراب و محدودیت پتاسیم، حساسیت غذایی، حاملگی، وزن بسیار کم، سلیاک، حملهٔ نقرس، چربی خون بسیار بلند، جگر بسیار خراب، رژیم سخت کم‌آیودین. اگر انسولین می‌گیرید و از کم‌شکری می‌لرزید و عرق می‌کنید، شکر تیز علاج است و کمک عاجل بگیرید.</p>
+      <p class="hint sources">منبع‌ها: WHO غذای سالم و نمک؛ ADA بشقاب شکر و غذای مدیترانه‌ای/DASH؛ EASL–EASD–EASO 2024 جگر چرب؛ British Thyroid Foundation؛ American Thyroid Association؛ NIH آیودین و سلینیوم.</p>
+    </div>
+    <div class="card">
+      <h3>از داکتر این آزمایش‌ها را بخواهید</h3>
+      <ul>
+        <li>TSH + Free T4، تکرار کلسیتونین + التراسوند تیروئید</li>
+        <li>CBC و فریتین / آهن، ویتامین B12، فولات و ویتامین D</li>
+        <li>چربی خون کامل، ALT/AST/GGT و پلاکت، HbA1c و قند خون</li>
+        <li>کلسیم، گرده و پروتئین ادرار، درجهٔ جگر چرب در التراسوند، ثبت فشار خون</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REMINDERS -->
+  <section id="page-remind" class="page">
+    <h3 class="sec-title">یادآوری روزانه</h3>
+    <div class="card install" id="installBox2"></div>
+    <div class="card">
+      <button id="notifBtn" class="big-btn gold">یادآوری را روشن کن 🔔</button>
+      <p id="notifState" class="progress"></p>
+      <button id="testBtn" class="big-btn outline">آزمایش یادآوری</button>
+      <p class="hint">حقیقت ساده: وقتی اپ باز است، یادآوری داخل اپ حتماً دیده می‌شود. وقتی تلفون بسته است، رسیدن یادآوری به اجازهٔ اعلان تلفون و نصب اپ بستگی دارد و تضمین شده نیست. یک بار اجازه بدهید و آزمایش کنید.</p>
+    </div>
+    <div id="remindBox"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="بخش‌ها">
+  <button data-page="today" class="nav-btn active"><span class="nav-ico">☀</span>امروز</button>
+  <button data-page="week" class="nav-btn"><span class="nav-ico">🗓</span>هفته</button>
+  <button data-page="eat" class="nav-btn"><span class="nav-ico">🍽</span>بخور / نخور</button>
+  <button data-page="remind" class="nav-btn"><span class="nav-ico">🔔</span>یادآوری</button>
+</nav>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
