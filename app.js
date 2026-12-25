@@ -179,7 +179,7 @@ function renderWeek(){
 function renderReminders(){
   $("#remindBox").innerHTML=reminders.map(r=>`
     <div class="card remind-row"><div class="meal-ico">${r.ico}</div>
-      <div class="remind-body"><h3>${r.name}</h3></div>
+      <div class="remind-body"><h3>${r.name}</h3><p class="remind-time">${fa(r.time)}</p></div>
       <input type="time" value="${r.time}" data-rtime="${r.id}" aria-label="وقت ${r.name}">
       <label class="switch"><input type="checkbox" ${r.on?"checked":""} data-ron="${r.id}" aria-label="روشن یا خاموش ${r.name}"><i></i></label>
     </div>`).join("");
