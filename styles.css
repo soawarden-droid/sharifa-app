@@ -95,3 +95,4 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 8px}
 @media (max-width:380px){body{font-size:18px}.hero h2{font-size:34px}.brand h1{font-size:28px}.meal-ico{font-size:32px;padding:8px}}
 #foodSearch{width:100%;min-height:60px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:21px;padding:10px 16px;background:#fff;margin:8px 0 12px}
 .big-label{font-size:21px;font-weight:800}
+.version{font-size:15px;font-weight:700;color:var(--gold,#b8860b);margin-top:2px}
