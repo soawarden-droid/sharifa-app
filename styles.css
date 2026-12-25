@@ -102,3 +102,10 @@ html,body{overflow-x:hidden}
 .remind-body{min-width:0;flex:1 1 140px}
 .remind-row input[type=time]{width:122px;max-width:100%}
 img{max-width:100%}
+main,.page,.card{max-width:100%}
+.card{overflow:hidden}
+.remind-row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center}
+.remind-row .meal-ico{text-align:center}
+.remind-row input[type=time]{grid-column:1;width:100%}
+.remind-row .switch{justify-self:end}
+.toast{width:auto}
