@@ -96,3 +96,9 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 8px}
 #foodSearch{width:100%;min-height:60px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:21px;padding:10px 16px;background:#fff;margin:8px 0 12px}
 .big-label{font-size:21px;font-weight:800}
 .version{font-size:15px;font-weight:700;color:var(--gold,#b8860b);margin-top:2px}
+html,body{overflow-x:hidden}
+*{box-sizing:border-box}
+.remind-row{flex-wrap:wrap}
+.remind-body{min-width:0;flex:1 1 140px}
+.remind-row input[type=time]{width:122px;max-width:100%}
+img{max-width:100%}

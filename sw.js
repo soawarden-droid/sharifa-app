@@ -1,6 +1,6 @@
 /* شریفه service worker — cache-first, works offline after first open.
    Saved checks live in localStorage, never in this cache, so updates keep her data. */
-const CACHE = "sharifa-v10";
+const CACHE = "sharifa-v11";
 const FILES = [
   "./",
   "./index.html",
