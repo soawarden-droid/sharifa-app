@@ -287,5 +287,30 @@ if("serviceWorker"in navigator){
     }catch(e){}
   });
 }
+/* ---- food search in بخور / نخور ---- */
+(function(){
+  const inp=$("#foodSearch");if(!inp)return;
+  const msg=$("#foodSearchMsg");
+  function run(q){
+    q=(q||"").trim();
+    let hits=0;
+    document.querySelectorAll("#page-eat .card").forEach(card=>{
+      if(card.contains(inp))return;
+      let cardHit=false;
+      card.querySelectorAll("li").forEach(li=>{
+        const show=!q||li.textContent.includes(q);
+        li.style.display=show?"":"none";
+        if(show&&q){hits++;cardHit=true}
+      });
+      card.style.display=(!q||cardHit)?"":"none";
+    });
+    msg.textContent=q?(hits?("پیدا شد: "+hits+" مورد"):"پیدا نشد — یک کلمهٔ دیگر بنویسید"):"";
+  }
+  inp.addEventListener("input",()=>run(inp.value));
+  document.querySelectorAll("#page-eat .chip[data-q]").forEach(b=>b.addEventListener("click",()=>{
+    inp.value=b.dataset.q;run(inp.value);
+    if(b.dataset.q)inp.scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+})();
 renderToday();renderWeek();renderReminders();renderInstall();netState();checkReminders();
 setInterval(()=>{renderToday()},60000);

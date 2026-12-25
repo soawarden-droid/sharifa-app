@@ -93,3 +93,5 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 8px}
 .toast{position:fixed;bottom:108px;left:50%;transform:translateX(-50%);z-index:70;background:var(--emerald);color:#fff;border-radius:20px;padding:12px 24px;font-weight:800;box-shadow:var(--shadow);width:max-content;max-width:92vw;text-align:center}
 .sources{font-size:14.5px}
 @media (max-width:380px){body{font-size:18px}.hero h2{font-size:34px}.brand h1{font-size:28px}.meal-ico{font-size:32px;padding:8px}}
+#foodSearch{width:100%;min-height:60px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:21px;padding:10px 16px;background:#fff;margin:8px 0 12px}
+.big-label{font-size:21px;font-weight:800}

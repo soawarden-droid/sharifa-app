@@ -116,6 +116,18 @@
   <section id="page-eat" class="page">
     <h3 class="sec-title">بخور / نخور — استاندارد همه</h3>
     <p class="hint pad">یک غذای امن برای بیشتر بیماری‌ها با هم: تیروئید، شکر، جگر چرب، چربی خون، فشار بلند و انسان سالم.</p>
+    <div class="card">
+      <label class="big-label" for="foodSearch">🔎 غذا را پیدا کنید</label>
+      <input id="foodSearch" type="search" placeholder="مثلاً: آشک، منتو، ماکارونی…" autocomplete="off">
+      <div class="chips">
+        <button type="button" class="chip" data-q="آشک">آشک</button>
+        <button type="button" class="chip" data-q="منتو">منتو</button>
+        <button type="button" class="chip" data-q="ماکارونی">ماکارونی</button>
+        <button type="button" class="chip" data-q="گوشت">گوشت</button>
+        <button type="button" class="chip" data-q="">همه</button>
+      </div>
+      <p class="hint" id="foodSearchMsg"></p>
+    </div>
     <div class="card green">
       <h3>🟢 بخورید</h3>
       <ul>
