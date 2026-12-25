@@ -109,3 +109,6 @@ main,.page,.card{max-width:100%}
 .remind-row input[type=time]{grid-column:1;width:100%}
 .remind-row .switch{justify-self:end}
 .toast{width:auto}
+.remind-row{grid-template-columns:64px minmax(0,1fr) 76px}
+.remind-row .switch{grid-column:3;grid-row:1}
+.remind-row input[type=time]{grid-column:1/-1;width:100%;min-height:58px;text-align:center}
