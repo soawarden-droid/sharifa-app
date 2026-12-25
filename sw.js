@@ -1,6 +1,6 @@
 /* شریفه service worker — cache-first, works offline after first open.
    Saved checks live in localStorage, never in this cache, so updates keep her data. */
-const CACHE = "sharifa-v6";
+const CACHE = "sharifa-v7";
 const FILES = [
   "./",
   "./index.html",
@@ -24,6 +24,23 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  const fresh = e.request.mode === "navigate" || /\.(html|js|css|webmanifest)$/.test(url.pathname);
+  if (fresh) {
+    /* Network-first for app files: updates show on next open with internet.
+       Cache is only the offline fallback. */
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+        return res;
+      }).catch(() =>
+        caches.match(e.request, { ignoreSearch: true })
+          .then(hit => hit || (e.request.mode === "navigate" ? caches.match("./index.html") : new Response("", { status: 504 })))
+      )
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;
@@ -31,10 +48,7 @@ self.addEventListener("fetch", e => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
         return res;
-      }).catch(() => {
-        if (e.request.mode === "navigate") return caches.match("./index.html");
-        return new Response("", { status: 504 });
-      });
+      }).catch(() => new Response("", { status: 504 }));
     })
   );
 });
